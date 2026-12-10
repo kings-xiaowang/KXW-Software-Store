@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN" data-repo="">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KXW SOFTWARE STORE · Windows 多源软件市场</title>
+<meta name="description" content="KXW SOFTWARE STORE —— Windows 11 深色科技风多源软件市场，一个窗口检索 16,900+ 款软件，直连 WinGet、Microsoft Store、Chocolatey、Scoop。" />
+<style>
+  :root{
+    --bg:#070b14; --bg-2:#0a1120; --card:#0f1a2a; --card-2:#111e31;
+    --line:rgba(120,160,220,.16); --line-strong:rgba(120,170,255,.34);
+    --text:#e8f0fb; --muted:#8ba0bd; --dim:#5d7a9c;
+    --accent:#2e7bff; --accent-2:#46c8ff; --ok:#22c55e; --warn:#f5a524; --purple:#8b5cf6;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Microsoft YaHei UI","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+
+  /* 背景 */
+  .bg{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(900px 520px at 18% -10%,rgba(46,123,255,.28),transparent 60%),
+    radial-gradient(760px 460px at 88% 6%,rgba(70,200,255,.18),transparent 62%),
+    radial-gradient(700px 500px at 50% 110%,rgba(139,92,246,.14),transparent 60%),
+    var(--bg);}
+  .grid{position:fixed;inset:0;z-index:-1;opacity:.5;
+    background-image:linear-gradient(rgba(90,140,220,.07) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(90,140,220,.07) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 78%);}
+
+  /* 导航 */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+    background:rgba(7,11,20,.72);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;gap:14px;height:66px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    font-weight:900;color:#fff;font-size:17px;letter-spacing:.5px;
+    box-shadow:0 8px 22px rgba(46,123,255,.42)}
+  .brand{font-weight:700;letter-spacing:.12em;font-size:13px}
+  .brand small{display:block;font-weight:500;font-size:9.5px;letter-spacing:.22em;color:var(--muted)}
+  .nav nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:#b9cbe3}
+  .nav nav a:hover{color:#fff}
+  .nav .ghost{border:1px solid var(--line-strong);padding:7px 15px;border-radius:10px;
+    background:rgba(46,123,255,.10);color:#dbe8ff;font-size:13px}
+
+  /* Hero */
+  .hero{padding:86px 0 30px;text-align:center;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#a7c6f5;
+    border:1px solid var(--line-strong);background:rgba(46,123,255,.10);
+    padding:6px 14px;border-radius:999px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  h1{font-size:clamp(38px,6.2vw,68px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 0;
+    font-weight:800;
+    background:linear-gradient(180deg,#ffffff 20%,#9dc4ff 78%,#5f92e8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:18px auto 0;max-width:660px;color:#a9bed8;font-size:16.5px}
+  .lead b{color:#dcecff;font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:38px auto 0}
+  .stat{background:linear-gradient(180deg,rgba(23,38,60,.9),rgba(15,26,42,.85));
+    border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+  .stat .n{font-size:25px;font-weight:750;letter-spacing:-.02em;
+    background:linear-gradient(135deg,#fff,#7fb3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .k{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:34px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 24px;border-radius:12px;
+    font-size:14.5px;font-weight:600;transition:.18s;border:1px solid transparent}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#1f6ae0);
+    color:#fff;box-shadow:0 14px 34px rgba(46,123,255,.36)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(46,123,255,.48)}
+  .btn.ghost{border-color:var(--line-strong);color:#d3e3fb;background:rgba(18,30,48,.7)}
+  .btn.ghost:hover{border-color:#3d78d8;background:rgba(28,46,72,.8)}
+  .hint{font-size:12px;color:#6d86a6;margin-top:14px}
+
+  /* 截图 */
+  .shot{margin:54px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line-strong);
+    background:#0b1424;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(70,200,255,.08) inset}
+  .shot .bar{display:flex;align-items:center;gap:7px;padding:11px 15px;
+    border-bottom:1px solid var(--line);background:rgba(13,22,37,.94)}
+  .shot .bar i{width:10px;height:10px;border-radius:50%;display:block}
+  .shot .bar span{margin-left:9px;font-size:11.5px;color:#7f97b8;letter-spacing:.06em}
+  .shot img{display:block;width:100%;height:auto}
+  .cap{text-align:center;color:#6d86a6;font-size:12.5px;margin-top:12px}
+
+  /* 区块 */
+  section{padding:78px 0 0}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:#5f9de0;font-weight:700}
+  h2{font-size:clamp(24px,3.4vw,34px);margin:10px 0 8px;letter-spacing:-.015em}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 30px;font-size:14.5px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,rgba(20,34,54,.92),rgba(13,23,38,.92));
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;
+    transition:.2s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong);
+    box-shadow:0 22px 46px rgba(0,0,0,.42)}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(360px 160px at 10% 0%,rgba(46,123,255,.14),transparent 70%)}
+  .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+    background:rgba(46,123,255,.14);border:1px solid rgba(46,123,255,.34);margin-bottom:14px}
+  .card h3{font-size:16px;margin:0 0 7px;font-weight:650}
+  .card p{margin:0;color:#93a9c4;font-size:13.5px;line-height:1.68}
+  .card code{background:rgba(70,200,255,.10);color:#8fd4ff;padding:1px 6px;border-radius:5px;
+    font-size:12px;font-family:ui-monospace,Consolas,monospace}
+
+  /* 来源 */
+  .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px}
+  .src{border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(13,23,38,.8)}
+  .src .top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .tag{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+  .src p{margin:0;color:#8da4c0;font-size:12.8px}
+  .src small{display:block;margin-top:10px;color:#63799a;font-size:11.5px}
+
+  /* 代码 */
+  .code{background:#080f1c;border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
+    font-size:13px;line-height:1.9;overflow-x:auto}
+  .code .c{color:#5b7495}
+  .code .p{color:#46c8ff}
+  .code .s{color:#8ee6a8}
+
+  footer{margin-top:82px;border-top:1px solid var(--line);padding:30px 0 44px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    color:#63799a;font-size:12.5px}
+  .foot a:hover{color:#a9c9f1}
+
+  @media(max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav nav a:not(.ghost){display:none}
+    .hero{padding-top:58px}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark">K</span>
+      <span class="brand">KXW STORE<small>SOFTWARE MARKET</small></span>
+    </a>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#sources">软件源</a>
+      <a href="#start">快速开始</a>
+      <a class="ghost" id="repo-link" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" style="padding-top:78px">
+      <span class="badge"><span class="dot"></span>Windows 11 · Python + PySide6 · 本地运行</span>
+      <h1>KXW SOFTWARE STORE</h1>
+      <p class="lead">
+        一个窗口管好整台电脑的软件。<b>16,900+ 款</b>应用随手可搜，直连
+        WinGet、Microsoft Store、Chocolatey、Scoop 四个软件源，
+        安装进度、下载速度、更新与记录全部真实可见。
+      </p>
+
+      <div class="stats">
+        <div class="stat"><div class="n">16,946</div><div class="k">收录软件</div></div>
+        <div class="stat"><div class="n">4</div><div class="k">软件源</div></div>
+        <div class="stat"><div class="n">12</div><div class="k">分类</div></div>
+        <div class="stat"><div class="n">0</div><div class="k">广告 / 捆绑</div></div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" id="dl-btn" href="#start">获取应用 →</a>
+        <a class="btn ghost" id="src-btn" href="#">浏览源码</a>
+      </div>
+      <div class="hint">Windows 10/11 · Python 3.10+ · 数据仅存于本机 %LOCALAPPDATA%\KXWStore</div>
+
+      <div class="shot">
+        <div class="bar">
+          <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+          <span>KXW SOFTWARE STORE · 全部软件</span>
+        </div>
+        <img src="img/app-home.png" alt="KXW SOFTWARE STORE 主界面：全部软件网格" />
+      </div>
+      <div class="cap">实机截图 · 左栏导航，分类芯片，自适应卡片网格（深色科技蓝主题）</div>
+    </section>
+
+    <section id="features">
+      <div class="eyebrow">FEATURES</div>
+      <h2>不止是搜索框，是一套完整的软件管理流程</h2>
+      <p class="sub">每个功能都接真实系统包管理器执行，不是模拟数据。</p>
+
+      <div class="cards">
+        <div class="card"><div class="ico">▤</div>
+          <h3>全量目录，秒开</h3>
+          <p>用字母并发检索拼出 WinGet 社区源的全量索引，去重后 16,900+ 款，缓存到本地，二次启动直接秒开。</p></div>
+        <div class="card"><div class="ico">⚡</div>
+          <h3>输入即筛选</h3>
+          <p>在目录里打字即时本地过滤，回车才联网检索四个源。想看全量还是想搜全源，随时切换。</p></div>
+        <div class="card"><div class="ico">⇄</div>
+          <h3>多源并行 + 词级扩展</h3>
+          <p>每个来源独立线程流式回传。整句召回不足时自动拆词做并集，<code>python ide</code> 从 0 条变 80 条。</p></div>
+        <div class="card"><div class="ico">⬇</div>
+          <h3>真实安装与进度</h3>
+          <p>调用 <code>winget</code> / <code>choco</code> / <code>scoop</code> 原生命令，解析输出得到百分比、已下载体积与实时速度。</p></div>
+        <div class="card"><div class="ico">☰</div>
+          <h3>任务中心</h3>
+          <p>并发上限可配、排队、取消（结束进程树）、重试、查看完整日志，状态实时同步回详情页。</p></div>
+        <div class="card"><div class="ico">↑</div>
+          <h3>更新与记录</h3>
+          <p>聚合三个包管理器的可升级列表，支持单个/批量升级；SQLite 落盘每次安装结果，可回溯可清空。</p></div>
+        <div class="card"><div class="ico">⚙</div>
+          <h3>软件源管理</h3>
+          <p>检测可执行文件与版本、启用停用参与搜索、一键复制各源安装命令，缺失时给出安装指引。</p></div>
+        <div class="card"><div class="ico">⌕</div>
+          <h3>搜索失败可诊断</h3>
+          <p>结果为空时逐源列出状态与错误原因，区分「关键词过窄」「源未安装」「网络被拦截」。</p></div>
+        <div class="card"><div class="ico">◈</div>
+          <h3>包 ID 全兼容</h3>
+          <p>认得 <code>Microsoft.VisualStudioCode</code>、<code>9NBLGGH4NNS1</code>、Store 链接，也支持 <code>choco:</code> 前缀定向。</p></div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="eyebrow">SOURCES</div>
+      <h2>四个来源，一个界面</h2>
+      <p class="sub">各自沿用原生能力，不替代、不伪造。</p>
+      <div class="sources">
+        <div class="src">
+          <div class="top"><span class="tag" style="color:#2e7bff">WinGet</span></div>
+          <p>微软官方命令行包管理器，覆盖最广。</p>
+          <small>search / show / install / upgrade / uninstall</small>
+        </div>
+        <div class="src">
+          <div class="top"><span class="tag" style="color:#12b8ff">Microsoft Store</span></div>
+          <p>通过 winget 的 msstore 源访问商店应用。</p>
+          <small>支持 12 位产品 ID 与 apps.microsoft.com 链接</small>
+        </div>
+        <div class="src">
+          <div class="top"><span class="tag" style="color:#8b5cf6">Chocolatey</span></div>
+          <p>官方社区源 OData 接口，无需本地 CLI 也能浏览。</p>
+          <small>安装前检测 CLI，缺失时提示安装命令</small>
+        </div>
+        <div class="src">
+          <div class="top"><span class="tag" style="color:#22c55e">Scoop</span></div>
+          <p>读取本地 bucket 清单，绿色软件友好。</p>
+          <small>未安装时标记 missing 并给出指引</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="eyebrow">GET STARTED</div>
+      <h2>运行与打包</h2>
+      <p class="sub">纯 Python 实现，无隐藏依赖；打包成单个 EXE 约 98 MB。</p>
+
+      <div class="code">
+<span class="c"># 1. 安装依赖</span>
+python -m pip install -r requirements.txt
+
+<span class="c"># 2. 启动</span>
+python main.py
+
+<span class="c"># 3. 打包 Windows EXE（单目录，推荐）</span>
+<span class="p">powershell</span> -ExecutionPolicy Bypass -File .\build.ps1
+
+<span class="c"># 单文件版本</span>
+<span class="p">powershell</span> -ExecutionPolicy Bypass -File .\build.ps1 -OneFile
+      </div>
+      <p class="cap" style="text-align:left;margin-top:14px">
+        产物：<span style="color:#8fd4ff">dist\KXW SOFTWARE STORE\KXW SOFTWARE STORE.exe</span>
+      </p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© 2026 KXW SOFTWARE STORE · 本地运行，数据仅保存在本机</div>
+      <div><a id="repo-foot" href="#">GitHub</a> · <a href="#features">功能</a> · <a href="#start">快速开始</a></div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // 仓库地址占位：发布后由构建脚本替换为真实地址
+  const REPO = document.documentElement.dataset.repo || "";
+  if (REPO) {
+    const base = REPO.replace(/\/$/, "");
+    for (const id of ["repo-link", "src-btn", "repo-foot"]) {
+      const el = document.getElementById(id);
+      if (el) el.href = base;
+    }
+    const dl = document.getElementById("dl-btn");
+    if (dl) dl.href = base + "/releases";
+  }
+</script>
+</body>
+</html>

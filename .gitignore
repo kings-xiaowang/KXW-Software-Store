@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 打包与构建产物
+build/
+dist/
+*.spec.bak
+
+# 本地运行时数据（实际存储在 %LOCALAPPDATA%\KXWStore）
+*.db
+*.db-wal
+*.db-shm
+config.json
+logs/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
