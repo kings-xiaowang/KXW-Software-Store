@@ -121,6 +121,8 @@
   .btn.primary:hover{background:#5d99ff;transform:translateY(-1px);box-shadow:0 12px 28px rgba(76,141,255,.4)}
   .btn.ghost{border-color:var(--line-2);color:#c3d3e8;background:rgba(255,255,255,.025)}
   .btn.ghost:hover{border-color:rgba(76,141,255,.5);color:#fff;background:var(--accent-soft)}
+  .dl-note{margin:12px 0 0;font-size:11.6px;color:var(--dim);font-family:var(--mono);letter-spacing:.01em}
+  .dl-note b{color:#9db0c9;font-weight:500}
 
   /* 数字条 */
   .stats{
@@ -217,6 +219,13 @@
   .term .k{color:#4c8dff}
   .term .s{color:#6fd39a}
   .col2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .dlbar{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    border:1px solid rgba(76,141,255,.30);border-radius:11px;padding:16px 18px;margin:0 0 18px;
+    background:linear-gradient(100deg,rgba(76,141,255,.13),rgba(76,141,255,.035));
+  }
+  .dlbar-txt b{display:block;font-size:13.5px;letter-spacing:-.005em;color:#e2ecfb}
+  .dlbar-txt span{display:block;font-size:11.6px;color:#7f93ad;font-family:var(--mono);margin-top:2px}
   .note{font-size:12px;color:var(--dim);margin:12px 0 0;font-family:var(--mono)}
 
   footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 40px}
@@ -295,9 +304,13 @@
         </p>
 
         <div class="actions">
-          <a class="btn primary" id="dl-btn" href="#">获取源码 ↗</a>
-          <a class="btn ghost" href="#start">查看运行方式</a>
+          <a class="btn primary" id="dl-btn"
+             href="https://github.com/kings-xiaowang/KXW-Software-Store/releases/download/exe/KXW.software.store.zip">
+            下载 Windows 版 .zip ↓
+          </a>
+          <a class="btn ghost" id="src-btn" href="#">浏览源码</a>
         </div>
+        <p class="dl-note">39.7 MB · 解压后双击 <b>KXW SOFTWARE STORE.exe</b> 运行 · 免安装 · 无安装包</p>
 
         <div class="stats">
           <div class="stat"><div class="n">16,946<i>款</i></div><div class="k">收录软件</div></div>
@@ -415,7 +428,17 @@
         <div class="sec-head">
           <div class="eyebrow">/ 运行</div>
           <h2>两条命令跑起来，一个脚本打包</h2>
-          <p>纯 Python 实现，无隐藏依赖。打包为单目录 EXE 约 98 MB，可直接分发。</p>
+          <p>纯 Python 实现，无隐藏依赖。不想装环境的话，直接下打包好的 Windows 版。</p>
+        </div>
+
+        <div class="dlbar">
+          <div class="dlbar-txt">
+            <b>KXW SOFTWARE STORE · ver 1.0</b>
+            <span>Windows 免安装包 · 39.7 MB · 解压即用</span>
+          </div>
+          <a class="btn primary" href="https://github.com/kings-xiaowang/KXW-Software-Store/releases/download/exe/KXW.software.store.zip">
+            下载 .zip ↓
+          </a>
         </div>
 
         <div class="col2">
@@ -448,7 +471,7 @@
       <footer>
         <div class="foot">
           <div>© 2026 KXW SOFTWARE STORE · 本地运行，数据不离开本机</div>
-          <div><a id="repo-foot" href="#">GitHub</a> · <a href="#features">功能</a> · <a href="#start">运行</a></div>
+          <div><a id="repo-foot" href="#">GitHub</a> · <a id="rel-foot" href="#">Releases</a> · <a href="#features">功能</a> · <a href="#start">运行</a></div>
         </div>
       </footer>
 
@@ -460,10 +483,12 @@
   const REPO = document.documentElement.dataset.repo || "";
   if (REPO) {
     const base = REPO.replace(/\/$/, "");
-    for (const id of ["repo-link", "src-btn", "repo-foot", "dl-btn"]) {
+    for (const id of ["repo-link", "src-btn", "repo-foot", "rel-foot"]) {
       const el = document.getElementById(id);
       if (el) el.href = base;
     }
+    const rel = document.getElementById("rel-foot");
+    if (rel) rel.href = base + "/releases";
   }
 </script>
 </body>
